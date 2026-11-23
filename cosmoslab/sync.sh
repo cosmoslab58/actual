@@ -14,7 +14,7 @@ if [[ "$latest" == "$base" ]]; then echo "cosmoslab already on $latest"; exit 0;
 git checkout -q cosmoslab
 if ! git rebase -q --onto "$latest" "$base" cosmoslab; then
   git rebase --abort || true
-  alert 5 "Our patches no longer apply on Actual $latest; still running $base. Fix in ~/projects/actual-cosmoslab."
+  alert 5 "Our patches no longer apply on Actual $latest; still running $base. Fix in ~/projects/actual."
   exit 1
 fi
 git push -q --force-with-lease origin cosmoslab
