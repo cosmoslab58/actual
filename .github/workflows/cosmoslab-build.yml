@@ -2,10 +2,14 @@ name: cosmoslab image
 
 # Builds ghcr.io/cosmoslab58/actual-server from the cosmoslab branch: an upstream release plus our
 # patches. cosmoslab/sync.sh on bodhi rebases the branch onto each new release and pushes, which
-# triggers this. Boot-tested before push; bodhi pulls :latest (Watchtower, 03:00).
+# triggers this. Boot-tested before push; bodhi pulls :latest (Watchtower, 03:00). Weekly it also
+# rebuilds as is, so a refreshed Node base image lands without a release (this replaced patch-watch's
+# rebuild-stale dispatch, 2026-12-03).
 on:
   push:
     branches: [cosmoslab]
+  schedule:
+    - cron: '30 6 * * 1'     # Monday 01:30 Detroit (EST), before Watchtower at 03:00
   workflow_dispatch:
 
 permissions:
